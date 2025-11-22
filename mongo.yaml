@@ -21,12 +21,16 @@ spec:
         - name: MONGO_INITDB_ROOT_USERNAME
           valueFrom:
             secretKeyRef:
-              name: mongo-secret
+              name: mongodb-secret
               key: mongo-root-username
         - name: MONGO_INITDB_ROOT_PASSWORD
           valueFrom:
             secretKeyRef:
-              name: mongo-secret
+              name: mongodb-secret
               key: mongo-root-password
         
 # Secret must be created before deployment.
+
+# Errors I faced:
+# 1. Secret name mismatch: The secret name in the deployment file was "mongo-secret"
+# while the actual secret was named "mongodb-secret".
