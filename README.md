@@ -9,6 +9,20 @@ A minimal Kubernetes setup to run MongoDB and mongo-express web UI.
 - `mongo.yaml` — MongoDB deployment and service
 - `mongo-express.yaml` — mongo-express deployment
 
+## Setup
+
+Before running the app, you must create your secret file:
+
+```bash
+# Copy the example file
+cp mongo-secret.yaml.example mongo-secret.yaml
+
+# Edit mongo-secret.yaml with your own base64-encoded credentials
+# (or use the defaults for local testing)
+```
+
+The `mongo-secret.yaml` file is in `.gitignore` for security — it contains sensitive credentials and should never be committed to Git. Use the provided `mongo-secret.yaml.example` as a template.
+
 ## Architecture
 
 ```

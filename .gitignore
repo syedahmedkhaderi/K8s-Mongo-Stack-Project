@@ -1,0 +1,13 @@
+# Kubernetes Secrets - Never commit real credentials
+mongo-secret.yaml
+
+# IDE and OS files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
