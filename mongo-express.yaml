@@ -49,4 +49,15 @@ spec:
     - protocol: TCP
       port: 8081 # Service port
       targetPort: 8081 # Container port
-      nodePort: 30001 # Node port for external access, Must be within the range 30000-32767
+      nodePort: 30001 # Node port for external access, Must be within the range 30000-32767. 
+      # Why? Kubernetes reserves this range for NodePort services.
+
+
+# Deployment "mongo-express" runs Mongo Express, a web-based MongoDB admin UI.
+# Runs one pod with container port 8081 exposed to allow web access.
+# Environment variables use the Secret for admin username and password to authenticate.
+# The MongoDB server address is obtained from the ConfigMap, allowing flexible config.
+# This enables Mongo Express to connect securely to the correct MongoDB service.
+# The Service "mongodb-express-service" exposes this app externally with LoadBalancer type.
+# LoadBalancer assigns an external IP for outside access on port 8081.
+# The nodePort 30001 makes the service accessible through specific node ports if needed.

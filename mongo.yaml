@@ -47,3 +47,13 @@ spec:
     - protocol: TCP
       port: 27017 # Service port
       targetPort: 27017 # Container port
+
+
+# Deployment "mongodb-deployment" runs one instance of a MongoDB pod using official image.
+# Label "app: mongodb" helps identify and manage pods related to this deployment.
+# Container exposes MongoDB default port 27017.
+# Environment variables for root username and password come from the secure Secret.
+# This allows the MongoDB instance to initialize with secure admin credentials.
+# The Service "mongodb-service" exposes MongoDB pods internally within the cluster.
+# It uses selector "app: mongodb" to find and route traffic to MongoDB pods.
+# Allows other pods to access MongoDB via a stable internal DNS name and port.

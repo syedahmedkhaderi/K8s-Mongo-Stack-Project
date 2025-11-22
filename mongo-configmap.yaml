@@ -4,3 +4,10 @@ metadata:
   name: mongodb-configmap
 data:
   database_url: mongodb-service
+
+# This ConfigMap stores configuration data as key-value pairs.
+# Here, it defines the database URL for the MongoDB service as "mongodb-service".
+# ConfigMaps help separate configuration from container images,
+# making apps more portable and easier to configure dynamically.
+# This allows the Mongo Express or other components to refer to the database by this standard name.
+# Note: Ensure that the ConfigMap name "mongodb-configmap" matches the reference in the mongo-express deployment.

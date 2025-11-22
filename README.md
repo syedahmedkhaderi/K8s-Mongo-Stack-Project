@@ -42,6 +42,31 @@ A minimal Kubernetes setup to run MongoDB and mongo-express web UI.
     http://localhost:8081
 ```
 
+## How They Interact
+
+### MongoDB Deployment Flow
+
+The `mongo.yaml` file creates a Deployment that runs one MongoDB pod. This deployment references `mongo-secret.yaml` to inject the root username and password as environment variables (`MONGO_INITDB_ROOT_USERNAME` and `MONGO_INITDB_ROOT_PASSWORD`). The Service component in `mongo.yaml` exposes MongoDB internally on port 27017 with the name `mongodb-service`, making it accessible to other pods in the cluster.
+
+### Mongo Express Deployment Flow
+
+The `mongo-express.yaml` file creates a Deployment for the web UI that connects to MongoDB. It pulls three pieces of configuration:
+
+- Admin username and password from `mongo-secret.yaml` (via `secretKeyRef`)
+- MongoDB server address from `mongo-configmap.yaml` (via `configMapKeyRef`)
+
+The Service component uses type `LoadBalancer` to expose Mongo Express externally on port 8081 and nodePort 30001, allowing browser access from outside the cluster.
+
+## Network Architecture
+
+### Internal Communication
+
+MongoDB runs as an internal ClusterIP service (default type), meaning it's only accessible within the Kubernetes cluster. Mongo Express communicates with MongoDB using the service name `mongodb-service` which Kubernetes DNS resolves to the correct pod IP addresses.
+
+### External Access
+
+Only Mongo Express is exposed externally using a LoadBalancer service type, which assigns an external IP address and accepts traffic from outside the cluster on port 8081. This allows developers to access the MongoDB admin interface from their browsers while keeping the actual database secure and internal.
+
 ## Quick start
 
 ```bash
@@ -57,14 +82,6 @@ kubectl apply -f mongo-express.yaml
 # Check status
 kubectl get pods
 ```
-
-## Access mongo-express
-
-```bash
-kubectl port-forward pod/<mongo-express-pod-name> 8081:8081
-```
-
-Open http://localhost:8081 in your browser.
 
 ## Common issues
 
