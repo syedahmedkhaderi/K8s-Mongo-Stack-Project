@@ -9,6 +9,39 @@ A minimal Kubernetes setup to run MongoDB and mongo-express web UI.
 - `mongo.yaml` — MongoDB deployment and service
 - `mongo-express.yaml` — mongo-express deployment
 
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────────┐
+│         Kubernetes Cluster (Minikube/Docker)            │
+├─────────────────────────────────────────────────────────┤
+│                                                           │
+│  ┌──────────────┐              ┌──────────────┐         │
+│  │  Secret      │              │  ConfigMap   │         │
+│  │ (credentials)│              │  (db host)   │         │
+│  └──────────────┘              └──────────────┘         │
+│         ▲                              ▲                 │
+│         │                              │                 │
+│  ┌──────┴──────────────┐    ┌─────────┴────────────┐   │
+│  │                     │    │                      │   │
+│  │  MongoDB Pod        │    │  mongo-express Pod   │   │
+│  │  - Port 27017       │    │  - Port 8081         │   │
+│  └──────┬──────────────┘    └──────────────────────┘   │
+│         │                                                │
+│  ┌──────┴──────────────────────┐                        │
+│  │   mongodb-service           │                        │
+│  │   (ClusterIP Service)        │                        │
+│  │   - Routes to MongoDB Pod    │                        │
+│  └─────────────────────────────┘                        │
+│                                                           │
+└─────────────────────────────────────────────────────────┘
+         │
+         │ kubectl port-forward :8081
+         ▼
+    Your Browser
+    http://localhost:8081
+```
+
 ## Quick start
 
 ```bash
