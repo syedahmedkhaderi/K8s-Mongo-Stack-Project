@@ -34,3 +34,16 @@ spec:
 # Errors I faced:
 # 1. Secret name mismatch: The secret name in the deployment file was "mongo-secret"
 # while the actual secret was named "mongodb-secret".
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-service
+spec:
+  selector:
+    app: mongodb # Must match the label in the deployment
+  ports:
+    - protocol: TCP
+      port: 27017 # Service port
+      targetPort: 27017 # Container port
